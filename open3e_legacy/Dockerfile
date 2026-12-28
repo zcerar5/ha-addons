@@ -10,7 +10,10 @@ WORKDIR /data
 # device codec plus decoded ConnectionState and Hardware-Version, and the
 # sub-write fix (flag_binary reset, length check). Deliberately before 0.7.11:
 # its corrected OpStates enum changes the bytes of the HVAC-mode write.
-RUN pip install "open3e @ git+https://github.com/open3e/open3e.git@756237b830419ec6dfb6a9f88362228f55d44044"
+# typing_extensions: open3e imports it without declaring it, and python-can 4.7.0
+# (2026-12-19) no longer installs it on Python >= 3.12. python-can stays at the
+# version that was current when 0.6.13 was built (2026-11-17).
+RUN pip install "typing_extensions" "python-can==4.6.1" "open3e @ git+https://github.com/open3e/open3e.git@756237b830419ec6dfb6a9f88362228f55d44044"
 
 COPY patch-open3e-vdens.py /tmp/patch-open3e-vdens.py
 RUN python /tmp/patch-open3e-vdens.py
